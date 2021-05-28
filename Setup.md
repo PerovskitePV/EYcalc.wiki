@@ -1,4 +1,6 @@
-In order to calculate the spectral and hourly resolved irradiance data for the different locations, you need to download the [SMARTS](https://www.nrel.gov/grid/solar-resource/smarts.html) (Simple Model of the Atmospheric Radiative Transfer of Sunshine) and the [TMY3](https://nsrdb.nrel.gov/about/tmy.html) (Typical Meteorological Year) dataset.
+In order to calculate the spectral and hourly resolved irradiance data for the different locations, you need to download the [SMARTS](https://www.nrel.gov/grid/solar-resource/smarts.html) (Simple Model of the Atmospheric Radiative Transfer of Sunshine) and the [TMY3](https://nsrdb.nrel.gov/about/tmy.html) (Typical Meteorological Year) dataset!
+
+You can also [download](https://github.com/PerovskitePV/EYcalc/releases/download/v1.0/Spectra_722020TYA_Miami.zip) the pre-calculated irradiance data for Miami in our [first release](https://github.com/PerovskitePV/EYcalc/releases/tag/v1.0). Extract the files to `Irradiance\Spectra_722020TYA_Miami\` (see below for the exact folder structure). In this case you can skip (1) downloading the SMARTS code and the TMY3 dataset and (2) the calculation of the irradiance data, which takes (once) ~30 min for each location. However, if you want to work with different locations, you have to follow the guide below!
 
 ### SMARTS 
 
@@ -20,7 +22,7 @@ Irradiance\Code_SMARTS_295_PC\
 
 ### TMY3 
 
-You can find the TMY3 datasets on their [website](https://nsrdb.nrel.gov/data-sets/archives.html). Download the National Solar Radiation Database 1991-2005 and extract the files here:
+You can find the TMY3 datasets on the NREL [website](https://nsrdb.nrel.gov/data-sets/archives.html). Download the National Solar Radiation Database 1991-2005 and extract the files here:
 
 ```tree
 Irradiance\Dataset_TMY3\
@@ -34,9 +36,9 @@ Irradiance\Dataset_TMY3\
 
 ### Calculate the irradiance files
 
-Now everything should be there and you can start to simulate the spectral and hourly resolved realistic irradiance files. 
+Now all required files for the irradiance calculations should be there and you can start to run the simulations for the spectral and hourly resolved realistic irradiance files. 
 
-You can do this by the example code provided in the `main.m`. First select a location from the `User Manual TMY3.pdf` (p 23) and define the code and alias in [Matlab](https://www.mathworks.com/products/matlab.html).
+You can do this with the example code provided in the `main.m`. First, select a location from the `User Manual TMY3.pdf` (p 23) and define the *code* and *alias*:
 
 ```matlab
 CodeLocation  = '722020TYA';
@@ -66,7 +68,9 @@ calcSMARTS(Code_location,Alias_location)
 simpleclouds(Code_location,Alias_location)
 ```
 
-Once everything is done, the data is stored in the irradiance folder and will look like:
+**Note**: Step 2, `calcSMARTS() ` might fail on slower systems! In this case, you can increase some delays. See the debugging details below!
+
+Once everything is done, the data is stored in the irradiance folder and it will look like:
 
 ```tree
 Irradiance\
@@ -77,6 +81,8 @@ Irradiance\
 |--- Spectra_722780TYA_Phoenix
      ...
 |--- Spectra_726060TYA_Portland
+     ....
+|--- Spectra_AM1.5G_spectrum
      ....
 ```
 
@@ -98,7 +104,7 @@ Initially, only `artificial black` and `artificial white` are included. If you l
 
 ### Debugging
 
-On slower systems, it might be needed to modify the delay `pause(0.02)` in the `calcSMARTS()` function:
+On slower systems, the calculation of the irradiance data might fail due to a too short delay! You can simply increase the delay `pause(xx)` in the `calcSMARTS()` function:
 
 ```matlab
 [...]

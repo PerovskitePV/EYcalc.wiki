@@ -1,14 +1,16 @@
-Download and extract the **EYcalc** project. Open the **main.m**, which contains all definitions and settings to calculate the energy yield (EY) of a perovskite/c-Si multi-junction solar cell.
+Download and extract the **EYcalc** project. Open the `main.m`, which contains all definitions and settings to calculate the energy yield (EY) of an exemplary perovskite/c-Si multi-junction solar cell.
+
+**Note**: The EYcalc software will not run without additional files. You either need to add pre-calculated irradiance data or calculate the irradiance data for locations of your choice. Before you continue, see the [setup guide](Setup) for details.
 
 ### General settings
 
-Add all sub folders to the current working path. And set the paths to store data. If `StoreInDatabase` is true, the Optics and Energy Yield core module auto-saves the results and loads them in case the data exists.
+First, we add all sub folders to the current working path. Next, you need to set the paths to store data. If `StoreInDatabase` is true, the Optics and Energy Yield core module auto-saves the results and loads them in case the data exists.
 
 **Note:** you need to define valid paths, even if you use `StoreInDatabase = false`.
 
 ``` matlab
 % ### PATH ###
-addpath(genpath(pwd));  
+addpath(genpath(pwd)); % add all sub folders to the current working path
 
 % ### DATABASE ###
 % Use database to store simulations and load already simulated data
@@ -27,14 +29,18 @@ Next, we need to specify the complex refractive indices for all layers of intere
 
 ### Irradiance
 
-The energy yield will be calculated for a specific location, covered by the TMY3 dataset. Therefore, we define the location and the corresponding location code. You'll find the data in the TMY3 user manual.
+The energy yield will be calculated for a specific location, covered by the TMY3 dataset. The code you downloaded does not contain this dataset (~1.7GB). However, it can be obtained for free [here](https://nsrdb.nrel.gov/data-sets/archives.html). Please check out the  [setup guide](Setup) for this!
+
+**Note**: If you want to skip the (first) calculation, you can download the pre-calculated irradiance data for Miami in our [first release](https://github.com/PerovskitePV/EYcalc/releases/tag/v1.0). Extract the files to `Irradiance\Spectra_722020TYA_Miami\` (see the [setup guide](Setup) for details).
+
+In the `main.m`, we first define the location alias and the corresponding location code. You'll find the `alias` and `code` in the TMY3 user manual (p23).
 
 ```matlab
 AliasLocation = 'Miami';         % To be specified
 CodeLocation  = '722020TYA';     % Code to be looked up from User Manual TMY3.pdf
 ```
 
-Next, the Irradiance data is calculated and saved e.g., in `Irradiance\Spectra_722020TYA_Miami\`.  
+Next, the Irradiance data is calculated and saved, i.e. in `Irradiance\Spectra_722020TYA_Miami\`.  
 
 ```matlab
 Irradiance(CodeLocation, AliasLocation);
@@ -67,10 +73,10 @@ lambdaTMM      = 300:5:1200;
 AngleResolution = 5;
 IncoherentLayers = {'Air','Glass','EVA','Encapsulation','PDMS','cSi'};
 bifacial = false;
-Absorbers = {'Perovskite','cSi'};
+Absorbers = {'Pero1.62','cSi'};
 ```
 
-In addition the polarization for the transfer matrix simulations can be defined. The wavelengths (`lambdaTMM`) for the transfer matrix simulations needs to be provided in nanometers. The `AngleResolution` defines the spacing for the angular depended transfer matrix calculations and should not be larger than 5°.
+In addition, the polarization for the transfer matrix simulations can be defined. The wavelengths (`lambdaTMM`) for the transfer matrix simulations needs to be provided in nanometers. The `AngleResolution` defines the spacing for the angular depended transfer matrix calculations and should not be larger than 5°.
 
 It is possible to define which layers should be treated as incoherent. If not specified, the optics code automatically treats layers with thicknesses > 5µm incoherent. This threshold could be modified in `OpticsModule.m`.
 
